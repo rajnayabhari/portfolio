@@ -1,0 +1,316 @@
+---
+import { getImage } from 'astro:assets';
+import rajPhoto from '../assets/raj_portfolio.png';
+import { profile } from '../data/profile.js';
+
+const favicon = await getImage({
+  src: rajPhoto,
+  width: 96,
+  height: 96,
+  format: 'png',
+  fit: 'cover',
+  position: 'top',
+});
+
+const appleTouchIcon = await getImage({
+  src: rajPhoto,
+  width: 180,
+  height: 180,
+  format: 'png',
+  fit: 'cover',
+  position: 'top',
+});
+
+const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+---
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CV — {profile.name} | {profile.headline}</title>
+    <meta
+      name="description"
+      content={`Resume and CV of ${profile.name} — ${profile.headline}, ${profile.location}.`}
+    />
+    <link rel="canonical" href={canonicalURL} />
+    <link rel="icon" type="image/png" sizes="96x96" href={favicon.src} />
+    <link rel="apple-touch-icon" sizes="180x180" href={appleTouchIcon.src} />
+
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        background-color: #1b1f24;
+        color: #111827;
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        line-height: 1.5;
+        padding: 1.5rem 1rem 3rem;
+      }
+
+      .toolbar {
+        max-width: 210mm;
+        margin: 0 auto 1.25rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+      }
+
+      .toolbar-link {
+        color: #c3cad5;
+        text-decoration: none;
+        font-size: 0.92rem;
+        font-weight: 500;
+      }
+
+      .toolbar-link:hover {
+        color: #ffffff;
+      }
+
+      .print-btn {
+        background-color: #075fe4;
+        color: #ffffff;
+        border: none;
+        border-radius: 999px;
+        padding: 0.65rem 1.35rem;
+        font-size: 0.92rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background-color 0.2s ease, transform 0.15s ease;
+      }
+
+      .print-btn:hover {
+        background-color: #1d72f3;
+        transform: translateY(-1px);
+      }
+
+      .sheet {
+        max-width: 210mm;
+        min-height: 297mm;
+        margin: 0 auto;
+        background: #ffffff;
+        padding: 18mm 16mm;
+        border-radius: 8px;
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.4);
+      }
+
+      .cv-header {
+        border-bottom: 2px solid #111827;
+        padding-bottom: 0.9rem;
+        margin-bottom: 1.35rem;
+      }
+
+      .cv-header h1 {
+        font-size: 2rem;
+        letter-spacing: -0.02em;
+        margin: 0 0 0.2rem;
+        line-height: 1.15;
+      }
+
+      .cv-headline {
+        font-size: 1rem;
+        font-weight: 600;
+        color: #075fe4;
+        margin: 0 0 0.65rem;
+      }
+
+      .cv-contact {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.35rem 1rem;
+        font-size: 0.88rem;
+        color: #374151;
+      }
+
+      .cv-contact a {
+        color: #111827;
+        text-decoration: none;
+      }
+
+      .cv-contact a:hover {
+        text-decoration: underline;
+      }
+
+      .cv-section {
+        margin-bottom: 1.35rem;
+      }
+
+      .cv-section h2 {
+        font-size: 0.86rem;
+        text-transform: uppercase;
+        letter-spacing: 0.09em;
+        color: #111827;
+        border-bottom: 1px solid #d1d5db;
+        padding-bottom: 0.3rem;
+        margin: 0 0 0.75rem;
+      }
+
+      .cv-section p {
+        margin: 0 0 0.5rem;
+        font-size: 0.93rem;
+        color: #1f2937;
+      }
+
+      .skills-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: grid;
+        gap: 0.4rem;
+        font-size: 0.93rem;
+      }
+
+      .skills-list strong {
+        color: #111827;
+      }
+
+      .entry {
+        margin-bottom: 0.95rem;
+      }
+
+      .entry:last-child {
+        margin-bottom: 0;
+      }
+
+      .entry-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        margin-bottom: 0.2rem;
+      }
+
+      .entry-title {
+        font-size: 0.98rem;
+        font-weight: 700;
+        color: #111827;
+        margin: 0;
+      }
+
+      .entry-sub {
+        font-size: 0.88rem;
+        font-weight: 600;
+        color: #4b5563;
+      }
+
+      @media (max-width: 640px) {
+        .sheet {
+          padding: 1.5rem 1.25rem;
+          min-height: auto;
+        }
+      }
+
+      @page {
+        size: A4;
+        margin: 12mm;
+      }
+
+      @media print {
+        body {
+          background: #ffffff;
+          padding: 0;
+        }
+
+        .toolbar {
+          display: none;
+        }
+
+        .sheet {
+          max-width: none;
+          min-height: auto;
+          padding: 0;
+          border-radius: 0;
+          box-shadow: none;
+        }
+
+        a {
+          color: #111827 !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="toolbar">
+      <a href="/" class="toolbar-link">&larr; Back to Portfolio</a>
+      <button type="button" class="print-btn" id="print-cv">
+        Download / Save as PDF
+      </button>
+    </div>
+
+    <article class="sheet">
+      <header class="cv-header">
+        <h1>{profile.name}</h1>
+        <p class="cv-headline">{profile.headline} · {profile.location}</p>
+        <div class="cv-contact">
+          <a href={`mailto:${profile.email}`}>{profile.email}</a>
+          <span>|</span>
+          <a href={`tel:${profile.phone.replace(/\s+/g, '')}`}>{profile.phone}</a>
+          <span>|</span>
+          <a href={profile.website}>rajnayabhari.com.np</a>
+          <span>|</span>
+          <a href={profile.github}>github.com/rajnayabhari</a>
+          <span>|</span>
+          <a href={profile.linkedin}>linkedin.com/in/rajnayabhari</a>
+        </div>
+      </header>
+
+      <section class="cv-section">
+        <h2>Profile</h2>
+        <p>{profile.summary}</p>
+      </section>
+
+      <section class="cv-section">
+        <h2>Technical Skills</h2>
+        <ul class="skills-list">
+          {profile.skills.map((group) => (
+            <li>
+              <strong>{group.category}:</strong> {group.items.join(', ')}
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section class="cv-section">
+        <h2>Education &amp; Certification</h2>
+        {profile.education.map((edu) => (
+          <div class="entry">
+            <div class="entry-head">
+              <h3 class="entry-title">{edu.credential}</h3>
+              <span class="entry-sub">{edu.institution}</span>
+            </div>
+            <p>{edu.details}</p>
+          </div>
+        ))}
+      </section>
+
+      {profile.projects.length > 0 && (
+        <section class="cv-section">
+          <h2>Selected Projects</h2>
+          {profile.projects.map((project) => (
+            <div class="entry">
+              <div class="entry-head">
+                <h3 class="entry-title">{project.name}</h3>
+                <span class="entry-sub">{project.stack}</span>
+              </div>
+              <p>{project.summary}</p>
+            </div>
+          ))}
+        </section>
+      )}
+    </article>
+
+    <script>
+      document.getElementById('print-cv')?.addEventListener('click', () => {
+        window.print();
+      });
+    </script>
+  </body>
+</html>

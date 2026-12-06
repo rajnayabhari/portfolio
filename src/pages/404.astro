@@ -1,0 +1,27 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Page Not Found — Raj Nayabhari"
+  description="The page you requested could not be found on rajnayabhari.com.np."
+>
+  <meta slot="head" name="robots" content="noindex" />
+
+  <section class="hero" aria-labelledby="error-heading">
+    <div class="container">
+      <div data-reveal>
+        <p class="eyebrow"><span class="slash">/</span>Error 404</p>
+        <h1 id="error-heading">This page doesn't exist</h1>
+        <p class="hero-lead">
+          The link may be outdated or mistyped. You can head back to the
+          homepage or view my background and credentials.
+        </p>
+        <div class="hero-actions">
+          <a href="/" class="btn-primary">Back to Home</a>
+          <a href="/about" class="btn-outline">About Me</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

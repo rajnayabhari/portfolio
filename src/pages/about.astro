@@ -1,0 +1,80 @@
+---
+import { Image } from 'astro:assets';
+import rajPhoto from '../assets/raj_portfolio.png';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { profile } from '../data/profile.js';
+---
+
+<BaseLayout
+  title={`About ${profile.name} — BCA Graduate & Python Developer`}
+  description="Background, education at Samriddhi College (Tribhuvan University), Data Science certification at Broadway Infosys, and technical focus of Raj Nayabhari."
+>
+  <section class="hero" aria-labelledby="about-hero-heading">
+    <div class="container split-grid">
+      <div data-reveal>
+        <div class="accent-bar" aria-hidden="true"></div>
+        <h1 id="about-hero-heading">Nice to meet you, I'm {profile.name}</h1>
+        <p class="hero-lead">{profile.summary}</p>
+
+        <hr class="divider" style="margin: 2rem 0;" />
+
+        <div class="stat-row">
+          <div class="stat-item">
+            <span class="stat-value">BCA<span class="stat-plus">.</span></span>
+            <span class="stat-label">Tribhuvan University</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-value">DS<span class="stat-plus">+</span></span>
+            <span class="stat-label">Broadway Infosys</span>
+          </div>
+        </div>
+      </div>
+
+      <div data-reveal data-delay="2">
+        <div class="portrait-ring">
+          <Image
+            src={rajPhoto}
+            alt="Raj Nayabhari — BCA graduate and Python developer in Bhaktapur, Nepal"
+            width={680}
+            loading="eager"
+            fetchpriority="high"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-elevated" aria-labelledby="story-heading">
+    <div class="container split-grid">
+      <div class="story-card" data-reveal>
+        <p class="eyebrow"><span class="slash">/</span>Background</p>
+        <h2 id="story-heading">Academic &amp; Technical Path</h2>
+        <p>
+          Completing my Bachelor of Computer Applications at Samriddhi College
+          gave me core computer science grounding across databases, software
+          engineering, and web technologies.
+        </p>
+        <p>
+          To specialize further in data workflows, I completed Data Science
+          certification at Broadway Infosys, focusing on Python, Pandas,
+          exploratory analysis, and structured problem solving.
+        </p>
+      </div>
+
+      <div class="story-card" data-reveal data-delay="2">
+        <p class="eyebrow"><span class="slash">/</span>Engineering Direction</p>
+        <h2>How I Work &amp; Where I'm Headed</h2>
+        <p>
+          My immediate focus is Data Engineering and Python backend development—building
+          dependable pipelines, clean SQL models, and Flask services—before
+          extending into RAG pipelines and production AI deployment.
+        </p>
+        <ul class="story-list">
+          <li><span class="slash">/</span> Write readable code and understand every dependency shipped</li>
+          <li><span class="slash">/</span> Prioritize clean schemas, semantic markup, and fast load times</li>
+          <li><span class="slash">/</span> Document workflows publicly on GitHub for clear code review</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

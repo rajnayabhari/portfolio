@@ -1,0 +1,332 @@
+---
+import { Image } from 'astro:assets';
+import rajPhoto from '../assets/raj_portfolio.png';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { profile } from '../data/profile.js';
+
+const personSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: profile.name,
+  url: profile.website,
+  email: `mailto:${profile.email}`,
+  jobTitle: `${profile.headline} — BCA Graduate`,
+  alumniOf: {
+    '@type': 'CollegeOrUniversity',
+    name: 'Samriddhi College, Tribhuvan University',
+  },
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'Bhaktapur',
+    addressCountry: 'NP',
+  },
+  sameAs: [profile.github, profile.linkedin],
+};
+---
+
+<BaseLayout
+  title={`${profile.name} — ${profile.headline}`}
+  description="Portfolio and CV of Raj Nayabhari, BCA graduate from Samriddhi College (Tribhuvan University) with Data Science certification from Broadway Infosys."
+>
+  <script
+    slot="head"
+    type="application/ld+json"
+    set:html={JSON.stringify(personSchema)}
+  />
+
+  <!-- 1. HERO -->
+ <!-- 1. HERO -->
+  <section class="hero hero-home" aria-labelledby="hero-heading">
+    <div class="hero-bg-portrait" aria-hidden="true">
+      <Image
+        src={rajPhoto}
+        alt=""
+        width={820}
+        loading="eager"
+        fetchpriority="high"
+      />
+    </div>
+
+    <div class="container hero-grid">
+      <div class="hero-main" data-reveal>
+        <div class="accent-bar" aria-hidden="true"></div>
+        <h1 id="hero-heading">I'm Raj, Python &amp; Data Engineer</h1>
+        <p class="hero-lead">{profile.summary}</p>
+        <div class="hero-actions">
+          <a href="#about" class="scroll-circle" aria-label="Scroll to About section">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="6 9 12 15 18 9" />
+            </svg>
+          </a>
+          <a href="/cv" class="btn-primary">View &amp; Download CV</a>
+          <a href={profile.github} target="_blank" rel="noopener noreferrer" class="btn-outline">
+            View GitHub
+          </a>
+        </div>
+      </div>
+
+      <aside class="hero-side" aria-label="Quick overview" data-reveal data-delay="2">
+        <div class="hero-side-block">
+          <h2>About Me</h2>
+          <p>
+            Computer Applications graduate in Bhaktapur focused on structured
+            data handling, Python scripting, and maintainable web systems.
+          </p>
+          <a href="/about" class="arrow-link arrow-link-upper">
+            <span>Learn more</span>
+            <span class="arrow-glyph" aria-hidden="true">&rarr;</span>
+          </a>
+        </div>
+
+        <hr class="hero-side-divider" />
+
+        <div class="hero-side-block">
+          <h2>Credentials</h2>
+          <p>
+            BCA degree from Tribhuvan University paired with hands-on Data
+            Science training from Broadway Infosys.
+          </p>
+          <a href="#education" class="arrow-link arrow-link-upper">
+            <span>View credentials</span>
+            <span class="arrow-glyph" aria-hidden="true">&rarr;</span>
+          </a>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- 2. ABOUT ME SPLIT -->
+  <section id="about" class="section section-elevated" aria-labelledby="about-heading">
+    <div class="container split-grid">
+      <div data-reveal>
+        <p class="eyebrow"><span class="slash">/</span>About Me</p>
+        <h2 id="about-heading">Focused on reliable Python &amp; data systems</h2>
+        <p>
+          My BCA coursework at Samriddhi College and Data Science training at
+          Broadway Infosys gave me a practical base across Python, SQL, Flask,
+          and data analysis. I value readable code and systems I can debug and
+          maintain cleanly.
+        </p>
+        <a href="/about" class="arrow-link">
+          <span>More about me</span>
+          <span class="arrow-glyph" aria-hidden="true">&rarr;</span>
+        </a>
+      </div>
+
+      <div data-reveal data-delay="2">
+        <div class="stat-row">
+          <div class="stat-item">
+            <span class="stat-value">TU<span class="stat-plus">.</span></span>
+            <span class="stat-label">BCA, Samriddhi College</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-value">DS<span class="stat-plus">+</span></span>
+            <span class="stat-label">Broadway Infosys Certified</span>
+          </div>
+        </div>
+        <p>
+          Targeting Data Engineering and Python development roles while building
+          end-to-end pipelines, relational database models, and scalable Flask
+          services toward applied AI deployment.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. SKILLS OVERVIEW (Reads dynamically from profile.js) -->
+  <section id="skills" class="section" aria-labelledby="skills-heading">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <div>
+          <p class="eyebrow"><span class="slash">/</span>My Capabilities</p>
+          <h2 id="skills-heading">Core stack &amp; engineering focus</h2>
+        </div>
+        <a href="#contact" class="arrow-link">
+          <span>Get in touch</span>
+          <span class="arrow-glyph" aria-hidden="true">&rarr;</span>
+        </a>
+      </div>
+
+      <hr class="divider" />
+
+      <div class="skills-columns">
+        {profile.skills.map((group, index) => (
+          <div data-reveal data-delay={String(index + 1)}>
+            <h3 class="skill-col-title">{group.category}</h3>
+            <ul class="skill-list">
+              {group.items.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. EDUCATION & CREDENTIALS (2x2 HAIRLINE GRID) -->
+  <section id="education" class="section section-elevated" aria-labelledby="edu-heading">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <div>
+          <p class="eyebrow"><span class="slash">/</span>Education &amp; Credentials</p>
+          <h2 id="edu-heading">Academic foundation &amp; training</h2>
+        </div>
+        <a href="/cv" class="arrow-link">
+          <span>Open full CV</span>
+          <span class="arrow-glyph" aria-hidden="true">&rarr;</span>
+        </a>
+      </div>
+
+      <div class="credentials-grid">
+        <article class="credential-cell" data-reveal data-delay="1">
+          <p class="credential-meta">Tribhuvan University <span class="slash">/</span> Samriddhi College</p>
+          <h3>Bachelor of Computer Applications (BCA)</h3>
+          <p>
+            Completed undergraduate degree in Bhaktapur covering programming
+            fundamentals, database management systems, software engineering, and
+            web application development.
+          </p>
+        </article>
+
+        <article class="credential-cell" data-reveal data-delay="2">
+          <p class="credential-meta">Broadway Infosys <span class="slash">/</span> Certification</p>
+          <h3>Data Science Certification</h3>
+          <p>
+            Structured training in Python data workflows, exploratory data
+            analysis, data cleaning, statistical fundamentals, and introductory
+            machine learning concepts.
+          </p>
+        </article>
+
+        <article class="credential-cell" data-reveal data-delay="1">
+          <p class="credential-meta">Backend Focus <span class="slash">/</span> Python</p>
+          <h3>Flask &amp; Relational Databases</h3>
+          <p>
+            Building structured Python routes, clean SQL schemas, and
+            lightweight web interfaces designed for practical data applications.
+          </p>
+        </article>
+
+        <article class="credential-cell" data-reveal data-delay="2">
+          <p class="credential-meta">Web Engineering <span class="slash">/</span> Cloudflare</p>
+          <h3>Semantic HTML, CSS &amp; Technical SEO</h3>
+          <p>
+            Hand-coded static architecture with Astro, structured JSON-LD
+            metadata, Core Web Vitals optimization, and Cloudflare edge hosting.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. TOOLS CAROUSEL -->
+  <section class="section" aria-labelledby="tools-heading">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <div>
+          <p class="eyebrow"><span class="slash">/</span>My Tools</p>
+          <h2 id="tools-heading">Discover what tools I use for work</h2>
+        </div>
+
+        <div class="carousel-controls">
+          <button type="button" class="carousel-btn carousel-btn-prev" id="tools-prev" aria-label="Scroll tools left">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="15 18 9 12 15 6" />
+            </svg>
+          </button>
+          <button type="button" class="carousel-btn carousel-btn-next" id="tools-next" aria-label="Scroll tools right">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="9 18 15 12 9 6" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="tools-track" id="tools-track">
+        <article class="tool-card" data-reveal data-delay="1">
+          <div>
+            <div class="tool-icon" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="16 18 22 12 16 6" />
+                <polyline points="8 6 2 12 8 18" />
+              </svg>
+            </div>
+            <h3>Python &amp; Flask</h3>
+            <p>Primary language for data processing scripts, exploratory analysis, and lightweight backend services.</p>
+          </div>
+          <a href="https://www.python.org/" target="_blank" rel="noopener noreferrer" class="arrow-link">
+            <span>Visit tool</span>
+            <span class="arrow-glyph" aria-hidden="true">&rarr;</span>
+          </a>
+        </article>
+
+        <article class="tool-card" data-reveal data-delay="2">
+          <div>
+            <div class="tool-icon" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <ellipse cx="12" cy="5" rx="9" ry="3" />
+                <path d="M3 5v14c0 1.66 4.03 3 9 3s9-1.34 9-3V5" />
+                <path d="M3 12c0 1.66 4.03 3 9 3s9-1.34 9-3" />
+              </svg>
+            </div>
+            <h3>PostgreSQL &amp; SQL</h3>
+            <p>Structured storage, relational schema design, and analytical querying for reliable data pipelines.</p>
+          </div>
+          <a href="https://www.postgresql.org/" target="_blank" rel="noopener noreferrer" class="arrow-link">
+            <span>Visit tool</span>
+            <span class="arrow-glyph" aria-hidden="true">&rarr;</span>
+          </a>
+        </article>
+
+        <article class="tool-card" data-reveal data-delay="3">
+          <div>
+            <div class="tool-icon" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="18" cy="18" r="3" />
+                <circle cx="6" cy="6" r="3" />
+                <path d="M6 21V9a9 9 0 0 0 9 9" />
+              </svg>
+            </div>
+            <h3>Git &amp; GitHub</h3>
+            <p>Version control, branching workflows, and public repositories documenting every project.</p>
+          </div>
+          <a href={profile.github} target="_blank" rel="noopener noreferrer" class="arrow-link">
+            <span>View GitHub</span>
+            <span class="arrow-glyph" aria-hidden="true">&rarr;</span>
+          </a>
+        </article>
+
+        <article class="tool-card" data-reveal data-delay="4">
+          <div>
+            <div class="tool-icon" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z" />
+              </svg>
+            </div>
+            <h3>Cloudflare &amp; Astro</h3>
+            <p>Edge static hosting, DNS management, and clean HTML builds engineered for fast SEO performance.</p>
+          </div>
+          <a href="https://www.cloudflare.com/" target="_blank" rel="noopener noreferrer" class="arrow-link">
+            <span>Visit tool</span>
+            <span class="arrow-glyph" aria-hidden="true">&rarr;</span>
+          </a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const track = document.getElementById('tools-track');
+    const prevBtn = document.getElementById('tools-prev');
+    const nextBtn = document.getElementById('tools-next');
+
+    prevBtn?.addEventListener('click', () => {
+      track?.scrollBy({ left: -344, behavior: 'smooth' });
+    });
+
+    nextBtn?.addEventListener('click', () => {
+      track?.scrollBy({ left: 344, behavior: 'smooth' });
+    });
+  </script>
+</BaseLayout>
