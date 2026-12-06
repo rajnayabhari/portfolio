@@ -9,9 +9,9 @@ import { profile } from '../data/profile.js';
   title={`About ${profile.name} — BCA Graduate & Python Developer`}
   description="Background, education at Samriddhi College (Tribhuvan University), Data Science certification at Broadway Infosys, and technical focus of Raj Nayabhari."
 >
-  <section class="hero" aria-labelledby="about-hero-heading">
+<section class="hero" aria-labelledby="about-hero-heading">
     <div class="container split-grid">
-      <div data-reveal>
+      <div>
         <div class="accent-bar" aria-hidden="true"></div>
         <h1 id="about-hero-heading">Nice to meet you, I'm {profile.name}</h1>
         <p class="hero-lead">{profile.summary}</p>
@@ -30,7 +30,7 @@ import { profile } from '../data/profile.js';
         </div>
       </div>
 
-      <div data-reveal data-delay="2">
+      <div>
         <div class="portrait-ring">
           <Image
             src={rajPhoto}
